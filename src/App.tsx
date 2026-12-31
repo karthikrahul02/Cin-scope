@@ -12,7 +12,7 @@ const EXAMPLE = [
   'AAA-1234',
   'aaa1234',
   'AA-1234',
-].join('\\n');
+].join('\n');
 
 const PAGE = 200;
 
@@ -135,7 +135,7 @@ function Checker() {
           spellCheck={false}
           autoComplete="off"
           autoCapitalize="characters"
-          placeholder={'L17110MH1973PLC019786\\nAAA-1234'}
+          placeholder={'L17110MH1973PLC019786\nAAA-1234'}
           aria-invalid={fieldError ? true : undefined}
           aria-describedby={fieldError ? 'ids-err' : 'ids-count'}
           onChange={(e) => setText(e.target.value)}
