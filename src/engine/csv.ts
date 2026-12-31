@@ -8,8 +8,8 @@ const PART_KEYS: Part['key'][] = ['listing', 'industry', 'state', 'year', 'class
 /** Quote a cell, and defuse spreadsheet formulas (a pasted "=HYPERLINK(...)" must not execute in Excel). */
 export function cell(value: string | number): string {
   let s = String(value);
-  if (/^[=+\-@\\t\\r]/.test(s)) s = `'${s}`;
-  return /[",\\n\\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`;
+  return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
 
 export function toCsv(results: Result[]): string {
@@ -21,5 +21,5 @@ export function toCsv(results: Result[]): string {
       r.errors.join(' | '), r.warnings.join(' | '),
     ].map(cell).join(',');
   });
-  return `\\uFEFF${[COLUMNS.map(cell).join(','), ...rows].join('\\r\\n')}\\r\\n`;
+  return `\uFEFF${[COLUMNS.map(cell).join(','), ...rows].join('\r\n')}\r\n`;
 }
